@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Scene 0 — Welcome Screen (Royal Princess / Magical Fairytale)
+   ========================================================================== */
+
+.scene--welcome {
+  padding:
+    calc(1.75rem + var(--safe-top))
+    calc(1.25rem + var(--safe-right))
+    calc(2rem + var(--safe-bottom))
+    calc(1.25rem + var(--safe-left));
+  text-align: center;
+}
+
+/* Layered rose & royal-purple nebula glow unique to Welcome */
+.welcome-aura {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(230, 193, 103, 0.16) 0%, rgba(230, 193, 103, 0.04) 24%, transparent 52%),
+    radial-gradient(ellipse 62% 48% at 50% 68%, rgba(244, 177, 207, 0.24) 0%, rgba(164, 65, 138, 0.16) 36%, transparent 72%),
+    radial-gradient(ellipse 55% 42% at 50% 24%, rgba(105, 42, 165, 0.34) 0%, transparent 70%);
+  animation: auraBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes auraBreath {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Golden Crown centerpiece */
+.crown-wrap {
+  position: relative;
+  width: clamp(6.75rem, 26vw, 10.5rem);
+  aspect-ratio: 160 / 108;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  animation:
+    revealCrown 1.15s var(--ease-royal) 0.18s forwards,
+    crownFloat 5.6s ease-in-out 1.3s infinite;
+}
+
+.crown-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 232, 168, 0.32) 0%, rgba(244, 177, 207, 0.12) 42%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: crownHalo 4.8s ease-in-out infinite alternate;
+}
+
+.crown-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter:
+    drop-shadow(0 6px 18px rgba(230, 193, 103, 0.34))
+    drop-shadow(0 2px 6px rgba(10, 4, 24, 0.65));
+}
+
+.crown-gem {
+  animation: gemPulse 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes revealCrown {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes crownHalo {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gemPulse {
+  0% {
+    filter: brightness(0.95);
+  }
+  100% {
+    filter: brightness(1.32);
+  }
+}
+
+/* Main Heading */
+.welcome-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 6.2vw, 3.25rem);
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  background: linear-gradient(
+    180deg,
+    #fffaf0 0%,
+    var(--gold-light) 36%,
+    var(--gold) 74%,
+    #f6c7d9 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(230, 193, 103, 0.24));
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealUp 1.05s var(--ease-royal) 0.42s forwards;
+}
+
+/* Subtitle */
+.welcome-subtitle {
+  margin: 0.15rem 0 0;
+  max-width: 28rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+  line-height: 1.45;
+  letter-spacing: 0.025em;
+  color: var(--text-soft);
+  text-shadow: 0 2px 16px rgba(20, 8, 38, 0.65);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: revealUp 1.05s var(--ease-royal) 0.62s forwards;
+}
+
+/* Delicate champagne-gold divider */
+.welcome-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(13rem, 58vw);
+  margin: 0.55rem 0 0.85rem;
+  opacity: 0;
+  animation: revealFade 1s var(--ease-royal) 0.78s forwards;
+}
+
+.welcome-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 193, 103, 0.62), transparent);
+}
+
+.welcome-divider__diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold-light);
+  box-shadow: 0 0 10px rgba(253, 240, 200, 0.85);
+}
+
+/* Primary Magical CTA Button */
+.royal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 240, 200, 0.58);
+  background:
+    linear-gradient(135deg, rgba(114, 38, 134, 0.78) 0%, rgba(168, 62, 132, 0.66) 52%, rgba(82, 24, 104, 0.84) 100%);
+  color: var(--gold-light);
+  font-family: var(--font-ui);
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 30px rgba(10, 4, 24, 0.52),
+    0 0 26px rgba(230, 193, 103, 0.24),
+    inset 0 1px 0 rgba(255, 250, 232, 0.36);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    transform 260ms var(--ease-royal),
+    border-color 260ms ease,
+    box-shadow 320ms ease,
+    background-position 400ms ease;
+  animation:
+    revealUp 1.05s var(--ease-royal) 0.9s forwards,
+    btnGlow 3.6s ease-in-out 2s infinite alternate;
+}
+
+/* Soft diagonal shimmer sweep on hover */
+.royal-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 246, 214, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 680ms var(--ease-royal);
+  pointer-events: none;
+}
+
+.royal-btn:hover,
+.royal-btn:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(255, 248, 224, 0.9);
+  box-shadow:
+    0 14px 36px rgba(10, 4, 24, 0.58),
+    0 0 36px rgba(244, 177, 207, 0.4),
+    0 0 22px rgba(230, 193, 103, 0.44),
+    inset 0 1px 0 rgba(255, 252, 240, 0.5);
+}
+
+.royal-btn:hover::before {
+  left: 145%;
+}
+
+.royal-btn:active {
+  transform: translateY(0) scale(0.975);
+  box-shadow:
+    0 6px 18px rgba(10, 4, 24, 0.58),
+    0 0 28px rgba(230, 193, 103, 0.42),
+    inset 0 1px 0 rgba(255, 250, 232, 0.35);
+}
+
+.royal-btn__sparkle {
+  display: inline-block;
+  filter: drop-shadow(0 0 8px rgba(253, 240, 200, 0.8));
+}
+
+@keyframes btnGlow {
+  0% {
+    box-shadow:
+      0 10px 30px rgba(10, 4, 24, 0.52),
+      0 0 20px rgba(230, 193, 103, 0.2),
+      0 0 10px rgba(244, 177, 207, 0.14),
+      inset 0 1px 0 rgba(255, 250, 232, 0.34);
+  }
+  100% {
+    box-shadow:
+      0 10px 32px rgba(10, 4, 24, 0.52),
+      0 0 34px rgba(230, 193, 103, 0.38),
+      0 0 20px rgba(244, 177, 207, 0.28),
+      inset 0 1px 0 rgba(255, 250, 232, 0.48);
+  }
+}
+
+/* Entrance animations */
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tablet & desktop polish */
+@media (min-width: 768px) {
+  .welcome-content {
+    gap: 1.05rem;
+  }
+
+  .royal-btn {
+    padding: 1rem 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-aura,
+  .crown-wrap,
+  .crown-wrap::before,
+  .crown-gem,
+  .welcome-title,
+  .welcome-subtitle,
+  .welcome-divider,
+  .royal-btn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

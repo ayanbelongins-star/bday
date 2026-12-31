@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Royal Fairytale Design Tokens
+   Palette: Royal Purple · Soft Pink · Champagne Gold · Midnight Blue
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --midnight: #06091b;
+  --midnight-soft: #10163b;
+  --royal-purple: #260b40;
+  --royal-plum: #47176b;
+  --soft-pink: #f4b1cf;
+  --rose-blush: #d66aa3;
+  --gold-light: #fdf0c8;
+  --gold: #e6c167;
+  --gold-mid: #cfa246;
+  --gold-deep: #9c7224;
+
+  /* Text */
+  --text-primary: #fdf7ee;
+  --text-soft: rgba(252, 232, 242, 0.86);
+  --text-muted: rgba(244, 214, 229, 0.62);
+
+  /* Surfaces & glass */
+  --glass-bg: rgba(34, 13, 56, 0.56);
+  --glass-border: rgba(230, 193, 103, 0.38);
+  --glass-border-strong: rgba(253, 240, 200, 0.72);
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Georgia', serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion */
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-veil: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-scene: 900ms;
+
+  /* Layout */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

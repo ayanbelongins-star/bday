@@ -1,0 +1,9 @@
+{
+  "name": "royal-birthday-surprise",
+  "private": true,
+  "type": "module",
+  "description": "Royal Princess / Magical Fairytale interactive birthday surprise website (Stage 1 foundation).",
+  "scripts": {
+    "start": "npx --yes serve -l 3000 ."
+  }
+}

@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Scene 1 — Full-Screen Antique Gold Baroque Oval Portrait Frame
+   Seamless full-viewport warm parchment presentation, crystal-sharp HD frame
+   & portrait pixels, and styled Evil-Eye-to-Cash blessing card.
+   ========================================================================== */
+
+.scene--portrait {
+  padding: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 48%, #f4ebd8 0%, #e5d4b6 48%, #c9b08e 100%);
+  overflow: hidden;
+}
+
+/* Soft edge-to-edge parchment texture echoing the frame across wide screens */
+.portrait-backdrop {
+  position: absolute;
+  inset: -6%;
+  background: url('../assets/golden-frame-hd.jpg') center center / cover no-repeat;
+  filter: blur(26px) brightness(0.92) saturate(0.88);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Full-screen warm sunlight sheen unifying the entire canvas */
+.portrait-sunlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 56% 64% at 36% 24%, rgba(255, 250, 232, 0.46) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 50% at 80% 85%, rgba(164, 128, 76, 0.16) 0%, transparent 70%);
+}
+
+/* Responsive full-screen layout: edge-to-edge frame on mobile, editorial spread on desktop */
+.portrait-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Full-height antique gold baroque oval frame */
+.golden-frame-card {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: #ede1c9;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 950ms var(--ease-royal) 100ms,
+    transform 1050ms var(--ease-royal) 100ms;
+}
+
+.scene--portrait.is-active .golden-frame-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* On portrait mobile screens fill whole viewport; on wide screens keep exact full-height 610:903 ratio seamlessly blended */
+@media (min-aspect-ratio: 3/4) {
+  .golden-frame-card {
+    height: 100dvh;
+    width: auto;
+    aspect-ratio: 610 / 903;
+    border-radius: 0;
+    /* Soft horizontal feather merges the cream parchment frame invisibly into the full viewport */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    box-shadow: none;
+  }
+}
+
+/* Crisp 2x Lanczos + unsharp-masked baroque gold frame artwork */
+.golden-frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Exact oval opening locked to assets/golden-frame-hd.jpg (1220x1806) */
+.golden-frame-oval {
+  position: absolute;
+  left: 23.0%;
+  top: 24.4%;
+  width: 55.9%;
+  height: 50.2%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 22px rgba(46, 26, 10, 0.52),
+    inset 0 0 5px rgba(255, 236, 188, 0.36),
+    0 0 3px rgba(96, 62, 18, 0.42);
+  background: #231914;
+}
+
+/* Crystal-clear portrait photo cleanly framed inside the gold oval */
+.golden-frame-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 22%;
+  display: block;
+  transform: translateZ(0);
+  filter: contrast(1.03) saturate(1.05);
+  transition: transform 800ms var(--ease-royal);
+}
+
+.golden-frame-card:hover .golden-frame-photo {
+  transform: scale(1.025);
+}
+
+/* Subtle glass highlight inside the antique bezel */
+.golden-frame-oval::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 250, 232, 0.14) 0%,
+    rgba(255, 250, 232, 0.03) 30%,
+    transparent 52%,
+    rgba(235, 198, 122, 0.07) 100%
+  );
+}
+
+/* ==========================================================================
+   Royal Blessing Plaque ("Evil Eye → Cash in Your Wallet")
+   Mobile: gracefully anchored along lower parchment strip below the oval.
+   Desktop: balanced editorial panel floating on the right side.
+   ========================================================================== */
+.portrait-blessing-panel {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(16px);
+  z-index: 6;
+  width: min(92vw, 29rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+  transition:
+    opacity 950ms var(--ease-royal) 420ms,
+    transform 950ms var(--ease-royal) 420ms;
+}
+
+.scene--portrait.is-active .portrait-blessing-panel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.blessing-card {
+  position: relative;
+  width: 100%;
+  padding: 0.95rem 1.2rem 1.05rem;
+  border-radius: 20px;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 250, 240, 0.92) 0%, rgba(244, 231, 208, 0.88) 100%);
+  border: 1.5px solid rgba(186, 138, 52, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 16px 40px rgba(48, 28, 12, 0.28),
+    0 0 0 1px rgba(255, 248, 228, 0.72) inset,
+    0 0 26px rgba(230, 193, 103, 0.24);
+}
+
+/* Gentle diagonal golden shimmer sweep across the blessing plaque */
+.blessing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(108deg, transparent 0%, rgba(255, 248, 220, 0.58) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: blessingShimmer 5.6s ease-in-out infinite 1.2s;
+}
+
+@keyframes blessingShimmer {
+  0%, 58% { left: -130%; }
+  100% { left: 155%; }
+}
+
+.blessing-floral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(14.5rem, 72%);
+  margin: 0 auto 0.45rem;
+  filter: drop-shadow(0 2px 4px rgba(72, 46, 20, 0.16));
+}
+
+.blessing-floral svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.blessing-quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.12rem, 3.6vw, 1.48rem);
+  line-height: 1.32;
+  letter-spacing: 0.015em;
+  color: #111111;
+  text-shadow: none;
+}
+
+/* Keep main phrase crisp black; highlight CASH in rich high-contrast emerald */
+.blessing-accent {
+  font-family: 'Cinzel', Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.88em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 0.1em;
+}
+
+.blessing-accent--eye {
+  color: #111111;
+}
+
+.blessing-accent--cash {
+  color: #0b6e42;
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.9);
+}
+
+.blessing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 60%;
+  margin: 0.5rem auto 0;
+}
+
+.blessing-divider span:first-child,
+.blessing-divider span:last-child {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 122, 42, 0.7), transparent);
+}
+
+.blessing-divider__diamond {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #c89438;
+  box-shadow: 0 0 6px rgba(230, 193, 103, 0.7);
+}
+
+/* Navigation buttons matching the antique gold & parchment palette */
+.portrait-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.portrait-nav .ghost-btn {
+  min-height: 40px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.84rem;
+  color: #3d2412;
+  border-color: rgba(154, 108, 38, 0.52);
+  background: rgba(255, 248, 234, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.portrait-nav .ghost-btn:hover,
+.portrait-nav .ghost-btn:focus-visible {
+  background: rgba(255, 252, 244, 0.95);
+  border-color: rgba(154, 108, 38, 0.88);
+}
+
+.portrait-nav .royal-btn {
+  opacity: 1;
+  transform: none;
+  animation: btnGlow 3.6s ease-in-out infinite alternate;
+  min-height: 42px;
+  padding: 0.62rem 1.4rem;
+  font-size: clamp(0.84rem, 2.7vw, 0.94rem);
+  background: linear-gradient(135deg, #6b3b24 0%, #a5702c 52%, #5c311c 100%);
+  border-color: rgba(255, 236, 184, 0.85);
+  color: #fff8e6;
+}
+
+/* Wide desktop editorial layout: shift blessing plaque gracefully beside the full-height oval frame */
+@media (min-width: 960px) {
+  .portrait-layout {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: 0 3vw;
+  }
+
+  .portrait-blessing-panel {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: translateY(16px);
+    width: min(32vw, 27rem);
+  }
+
+  .scene--portrait.is-active .portrait-blessing-panel {
+    transform: translateY(0);
+  }
+
+  .blessing-card {
+    padding: 1.8rem 1.9rem 1.65rem;
+    border-radius: 26px;
+  }
+
+  .blessing-quote {
+    font-size: clamp(1.42rem, 2.1vw, 1.88rem);
+    line-height: 1.38;
+  }
+
+  .blessing-floral {
+    width: 15.5rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .portrait-nav {
+    margin-top: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golden-frame-card,
+  .portrait-blessing-panel,
+  .golden-frame-photo,
+  .blessing-card::before {
+    animation: none !important;
+    transition-duration: 200ms;
+    transform: none !important;
+  }
+}

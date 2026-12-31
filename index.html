@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1121">
+  <title>Open the Royal Doors ✨</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+
+  <!-- Preload hero door & castle artworks so the opening transition is instantaneous -->
+  <link rel="preload" as="image" href="./assets/royal-door.jpg">
+  <link rel="preload" as="image" href="./assets/magnificent-castle.jpg">
+  <link rel="preload" as="image" href="./assets/golden-frame-hd.jpg">
+
+  <!-- Elegant Royal Typography (graceful serif/sans fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Dancing+Script:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Three.js import map for the interactive 3D castle scene -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/welcome.css">
+  <link rel="stylesheet" href="./css/door.css">
+  <link rel="stylesheet" href="./css/portrait-frame.css">
+  <link rel="stylesheet" href="./css/fireworks.css">
+  <link rel="stylesheet" href="./css/scenes.css">
+  <link rel="stylesheet" href="./css/buttons.css">
+</head>
+<body>
+  <div class="app-stage" id="app-stage">
+    <!-- Persistent floating golden dust & twinkling starfield -->
+    <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Soft shimmer veil for cinematic scene transitions -->
+    <div class="transition-veil" id="transition-veil" aria-hidden="true"></div>
+
+    <!-- =================================================================
+         SCENE 0 — ROYAL FLORAL PALACE DOOR (Clickable 3D Opening)
+         ================================================================= -->
+    <section
+      class="scene scene--door"
+      id="scene-welcome"
+      data-scene="welcome"
+      role="button"
+      tabindex="0"
+      aria-label="Royal palace doors. Click or press Enter to open and reveal the castle."
+      aria-hidden="false"
+    >
+      <div class="door-camera">
+        <div class="door-world">
+          <!-- Back layer: Serene castle glowing behind the closed doors -->
+          <div class="door-castle-peek" aria-hidden="true"></div>
+          <div class="door-light-spill" aria-hidden="true"></div>
+          <div class="door-seam-glow" aria-hidden="true"></div>
+
+          <!-- Middle layer: Exact left & right carved floral 3D hinged door leaves -->
+          <div class="door-hinge-stage" aria-hidden="true">
+            <div class="door-leaf door-leaf--left">
+              <svg viewBox="0 0 1344 756" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="clip-door-left">
+                    <path d="M 480 671.5 L 480 318 C 478 298, 476 286, 480 270 C 488 250, 502 232, 520 218 C 538 202, 558 184, 582 172 C 608 160, 642 154, 672 136 L 672 671.5 Z" />
+                  </clipPath>
+                </defs>
+                <image
+                  href="./assets/royal-door.jpg"
+                  x="0" y="0" width="1344" height="756"
+                  preserveAspectRatio="none"
+                  clip-path="url(#clip-door-left)"
+                />
+              </svg>
+            </div>
+
+            <div class="door-leaf door-leaf--right">
+              <svg viewBox="0 0 1344 756" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="clip-door-right">
+                    <path d="M 672 671.5 L 672 136 C 702 154, 736 160, 762 172 C 786 184, 806 202, 824 218 C 842 232, 856 250, 864 270 C 868 286, 866 298, 864 318 L 864 671.5 Z" />
+                  </clipPath>
+                </defs>
+                <image
+                  href="./assets/royal-door.jpg"
+                  x="0" y="0" width="1344" height="756"
+                  preserveAspectRatio="none"
+                  clip-path="url(#clip-door-right)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Front layer: Fixed ornate arch, draped curtains, lanterns & marble steps (arch cut out cleanly) -->
+          <svg class="door-frame-svg" viewBox="0 0 1344 756" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <mask id="mask-arch-opening">
+                <rect x="0" y="0" width="1344" height="756" fill="#ffffff" />
+                <path
+                  d="M 480 671.5
+                     L 480 318
+                     C 478 298, 476 286, 480 270
+                     C 488 250, 502 232, 520 218
+                     C 538 202, 558 184, 582 172
+                     C 608 160, 642 154, 672 136
+                     C 702 154, 736 160, 762 172
+                     C 786 184, 806 202, 824 218
+                     C 842 232, 856 250, 864 270
+                     C 868 286, 866 298, 864 318
+                     L 864 671.5
+                     Z"
+                  fill="#000000"
+                />
+              </mask>
+            </defs>
+            <image
+              href="./assets/royal-door.jpg"
+              x="0" y="0" width="1344" height="756"
+              preserveAspectRatio="none"
+              mask="url(#mask-arch-opening)"
+            />
+          </svg>
+
+          <!-- Warm ambient lantern flicker overlays -->
+          <span class="lantern-glow lantern-glow--l1" aria-hidden="true"></span>
+          <span class="lantern-glow lantern-glow--l2" aria-hidden="true"></span>
+          <span class="lantern-glow lantern-glow--r1" aria-hidden="true"></span>
+          <span class="lantern-glow lantern-glow--r2" aria-hidden="true"></span>
+
+          <!-- Subtle pulsing glow right on the brass pearl-tasseled door knockers -->
+          <span class="door-knocker-pulse" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Stylish engraved calligraphy title matched to the blush-gold floral gate -->
+      <div class="gate-title-wrap" aria-hidden="true">
+        <div class="gate-ornament">
+          <span class="gate-ornament__line"></span>
+          <span class="gate-ornament__pearl"></span>
+          <span class="gate-ornament__line"></span>
+        </div>
+        <div class="gate-title">Welcome to Your 20s</div>
+        <div class="gate-ornament">
+          <span class="gate-ornament__line"></span>
+          <span class="gate-ornament__diamond"></span>
+          <span class="gate-ornament__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 0B — INTERACTIVE 3D MAGNIFICENT CASTLE (Drag / Zoom)
+         ================================================================= -->
+    <section
+      class="scene scene--castle-vista"
+      id="scene-castle-vista"
+      data-scene="castle-vista"
+      aria-label="Interactive 3D royal castle vista"
+      aria-hidden="true"
+    >
+      <div class="castle-3d-host" id="castle-3d-host"></div>
+
+      <header class="castle-header">
+        <h1 class="castle-title">Welcome to Your 20s</h1>
+        <p class="castle-subtitle">Someone special deserves a magical day.</p>
+      </header>
+
+      <span class="castle-drag-hint" id="castle-drag-hint" aria-hidden="true">
+        ✦ Drag to explore the 3D castle · Scroll to zoom
+      </span>
+
+      <div class="castle-actions">
+        <button class="ghost-btn" type="button" data-go="welcome">Replay Doors</button>
+        <button class="royal-btn" id="btn-enter-world" type="button">Enter Your Magical World</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 1 — FULL-SCREEN ANTIQUE GOLD BAROQUE OVAL PORTRAIT FRAME
+         ================================================================= -->
+    <section
+      class="scene scene--portrait"
+      id="scene-photo-frame"
+      data-scene="photo-frame"
+      aria-label="Antique gold birthday portrait frame"
+      aria-hidden="true"
+    >
+      <div class="portrait-backdrop" aria-hidden="true"></div>
+      <div class="portrait-sunlight" aria-hidden="true"></div>
+
+      <div class="portrait-layout">
+        <div class="golden-frame-card">
+          <img
+            class="golden-frame-bg"
+            src="./assets/golden-frame-hd.jpg"
+            alt="Ornate antique gold oval portrait frame with white roses and sage silk ribbon"
+            draggable="false"
+          >
+          <div class="golden-frame-oval">
+            <img
+              class="golden-frame-photo"
+              src="./assets/birthday-portrait.jpg"
+              alt="Birthday portrait"
+              draggable="false"
+            >
+          </div>
+        </div>
+
+        <aside class="portrait-blessing-panel">
+          <div class="blessing-card">
+            <div class="blessing-floral" aria-hidden="true">
+              <svg viewBox="0 0 220 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="floralStem" x1="0" y1="17" x2="220" y2="17" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6b7e62" stop-opacity="0" />
+                    <stop offset="28%" stop-color="#6b7e62" stop-opacity="0.85" />
+                    <stop offset="50%" stop-color="#4e6246" />
+                    <stop offset="72%" stop-color="#6b7e62" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#6b7e62" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="floralPetal" cx="42%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#fffef8" />
+                    <stop offset="68%" stop-color="#f3e5cb" />
+                    <stop offset="100%" stop-color="#d4b482" />
+                  </radialGradient>
+                </defs>
+                <!-- Graceful sage-green vine stems -->
+                <path d="M12 19 C48 16, 76 19, 110 17 C144 19, 172 16, 208 19" stroke="url(#floralStem)" stroke-width="1.35" stroke-linecap="round" />
+                <!-- Left sage olive leaves -->
+                <path d="M56 18 C52 10, 42 8, 38 14 C44 16, 51 18, 56 18 Z" fill="#7c8f70" opacity="0.88" />
+                <path d="M68 18 C72 26, 82 27, 84 21 C78 19, 73 18, 68 18 Z" fill="#6d8062" opacity="0.82" />
+                <path d="M84 17 C80 9, 72 8, 69 13 C74 15, 79 17, 84 17 Z" fill="#899b7c" opacity="0.88" />
+                <!-- Right sage olive leaves -->
+                <path d="M164 18 C168 10, 178 8, 182 14 C176 16, 169 18, 164 18 Z" fill="#7c8f70" opacity="0.88" />
+                <path d="M152 18 C148 26, 138 27, 136 21 C142 19, 147 18, 152 18 Z" fill="#6d8062" opacity="0.82" />
+                <path d="M136 17 C140 9, 148 8, 151 13 C146 15, 141 17, 136 17 Z" fill="#899b7c" opacity="0.88" />
+                <!-- Side miniature cream blossoms -->
+                <g transform="translate(91 17)">
+                  <circle cx="0" cy="-4.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="4" cy="-1.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="2.5" cy="3.4" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="-2.5" cy="3.4" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="-4" cy="-1.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="0" cy="0" r="1.9" fill="#c9953c" />
+                </g>
+                <g transform="translate(129 17)">
+                  <circle cx="0" cy="-4.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="4" cy="-1.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="2.5" cy="3.4" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="-2.5" cy="3.4" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="-4" cy="-1.2" r="3.1" fill="url(#floralPetal)" />
+                  <circle cx="0" cy="0" r="1.9" fill="#c9953c" />
+                </g>
+                <!-- Centre antique-ivory & gold garden rose -->
+                <g transform="translate(110 16)">
+                  <circle cx="0" cy="-6.2" r="4.6" fill="url(#floralPetal)" stroke="#c59c56" stroke-width="0.45" />
+                  <circle cx="5.9" cy="-1.9" r="4.6" fill="url(#floralPetal)" stroke="#c59c56" stroke-width="0.45" />
+                  <circle cx="3.6" cy="5.0" r="4.6" fill="url(#floralPetal)" stroke="#c59c56" stroke-width="0.45" />
+                  <circle cx="-3.6" cy="5.0" r="4.6" fill="url(#floralPetal)" stroke="#c59c56" stroke-width="0.45" />
+                  <circle cx="-5.9" cy="-1.9" r="4.6" fill="url(#floralPetal)" stroke="#c59c56" stroke-width="0.45" />
+                  <circle cx="0" cy="0" r="3.2" fill="#fbf0d6" stroke="#b98a38" stroke-width="0.5" />
+                  <circle cx="0" cy="0" r="1.5" fill="#c49034" />
+                </g>
+                <!-- Delicate baby's breath buds -->
+                <circle cx="46" cy="18" r="1.6" fill="#fffdf6" />
+                <circle cx="63" cy="13" r="1.4" fill="#fffdf6" />
+                <circle cx="77" cy="21" r="1.3" fill="#fffdf6" />
+                <circle cx="143" cy="21" r="1.3" fill="#fffdf6" />
+                <circle cx="157" cy="13" r="1.4" fill="#fffdf6" />
+                <circle cx="174" cy="18" r="1.6" fill="#fffdf6" />
+              </svg>
+            </div>
+            <p class="blessing-quote">
+              “May every <span class="blessing-accent blessing-accent--eye">Evil Eye</span> sent your way be turned into <span class="blessing-accent blessing-accent--cash">Cash</span> in your wallet.”
+            </p>
+            <div class="blessing-divider" aria-hidden="true">
+              <span></span>
+              <span class="blessing-divider__diamond"></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="portrait-nav">
+            <button class="ghost-btn" type="button" data-go="castle-vista">Castle</button>
+            <button class="royal-btn" type="button" data-go="floating-garden">Enter the Garden</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 2 — EXISTING FLOATING FLOWER GARDEN (Strictly Read-Only Host)
+         ================================================================= -->
+    <section
+      class="scene scene--garden"
+      id="scene-floating-garden"
+      data-scene="floating-garden"
+      aria-label="Floating flower garden"
+      aria-hidden="true"
+    >
+      <iframe
+        class="garden-frame"
+        id="floating-garden-frame"
+        title="Floating Flower Garden"
+        data-src="./floating-flower-garden/"
+        loading="lazy"
+        allow="autoplay; fullscreen"
+      ></iframe>
+      <!-- Read-only atmospheric veil layered above the garden during transition -->
+      <div class="garden-night-veil" id="garden-night-veil" aria-hidden="true">
+        <span class="garden-night-veil__stars"></span>
+      </div>
+    </section>
+
+    <!-- Discreet navigation overlay visible only while viewing Scene 2 -->
+    <nav class="garden-nav-overlay" id="garden-nav-overlay" aria-label="Garden scene navigation">
+      <button class="ghost-btn" type="button" data-go="photo-frame">Back</button>
+      <button class="ghost-btn ghost-btn--gold" id="btn-garden-to-fireworks" type="button">Watch Fireworks</button>
+    </nav>
+
+    <!-- =================================================================
+         SCENE 3 — CASTLE ENTRANCE (Upcoming Placeholder)
+         ================================================================= -->
+    <section
+      class="scene scene--placeholder"
+      id="scene-castle-entrance"
+      data-scene="castle-entrance"
+      aria-label="Castle entrance"
+      aria-hidden="true"
+    >
+      <div class="scene-card">
+        <span class="scene-card__eyebrow">Scene 3 · Upcoming</span>
+        <h2 class="scene-card__title">Castle Entrance</h2>
+        <p class="scene-card__copy">
+          Enchanted castle gates illuminated by candlelight and stardust will open here in a future stage.
+        </p>
+        <div class="scene-nav">
+          <button class="ghost-btn" type="button" data-nav="prev">Previous</button>
+          <button class="ghost-btn ghost-btn--gold" type="button" data-nav="next">Next Scene</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 4 — NIGHT SKY WITH FIREWORKS (Appears immediately after Garden)
+         ================================================================= -->
+    <section
+      class="scene scene--fireworks"
+      id="scene-fireworks"
+      data-scene="fireworks"
+      aria-label="Night sky with fireworks celebration"
+      aria-hidden="true"
+    >
+      <div class="fw-atmosphere" aria-hidden="true"></div>
+
+      <!-- Soft glowing moon -->
+      <div class="fw-moon-wrap" aria-hidden="true">
+        <span class="fw-moon-halo"></span>
+        <span class="fw-moon-disc"></span>
+      </div>
+
+      <!-- Subtle drifting midnight clouds -->
+      <div class="fw-clouds" aria-hidden="true">
+        <span class="fw-cloud fw-cloud--1"></span>
+        <span class="fw-cloud fw-cloud--2"></span>
+        <span class="fw-cloud fw-cloud--3"></span>
+      </div>
+
+      <!-- Subtle horizon light reflected by firework explosions -->
+      <div class="fw-horizon-glow" id="fw-horizon-glow" aria-hidden="true"></div>
+
+      <!-- Canvas 2D stars, launches, circular & willow bursts, trails & glitter -->
+      <canvas class="fw-canvas" id="fw-canvas" aria-hidden="true"></canvas>
+
+      <!-- Soft distant silhouette hills anchoring the night sky -->
+      <div class="fw-horizon" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 160 L0 112 Q160 80 340 106 T720 96 T1120 108 T1440 88 L1440 160 Z" fill="rgba(12, 16, 40, 0.72)" />
+          <path d="M0 160 L0 128 Q220 98 460 124 T940 118 T1440 116 L1440 160 Z" fill="#050817" />
+        </svg>
+      </div>
+
+      <!-- Centered sparkling birthday reveal emerging from flower sparkles after the finale -->
+      <header class="fw-caption">
+        <div class="fw-caption__headline-wrap">
+          <span class="fw-sparkle fw-sparkle--1" aria-hidden="true">✦</span>
+          <span class="fw-sparkle fw-sparkle--2" aria-hidden="true">✦</span>
+          <span class="fw-sparkle fw-sparkle--3" aria-hidden="true">✧</span>
+          <h2 class="fw-caption__title">HAPPIEST BIRTHDAY VANII</h2>
+        </div>
+
+        <p class="fw-caption__sub">
+          May you be blessed with more than you deserve, better than you expected, sooner than you imagined…<br>
+          May you shine brighter than <span class="fw-sirius">SIRIUS</span> in the galaxy and spark as you always do…
+        </p>
+      </header>
+
+      <!-- Discreet controls revealed after the finale settles -->
+      <div class="fw-controls">
+        <button class="ghost-btn" type="button" data-go="floating-garden">Garden</button>
+        <button class="ghost-btn ghost-btn--gold" id="btn-replay-fireworks" type="button">Replay Fireworks</button>
+        <button class="ghost-btn" type="button" data-go="welcome">Start Over</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
