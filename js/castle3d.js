@@ -294,35 +294,46 @@ export class RoyalCastle3D {
       return map;
     };
 
-    // 4. Subtle Chiseled Palace Wall Inscription: "it's vani's day"
+    // 4. Bold, high-contrast readable royal plaque: "IT'S VANI'S PLACE"
     const makeInscription = () => {
       const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 96;
+      c.width = 1024;
+      c.height = 192;
       const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, 512, 96);
 
-      // Subtle hairline gold trim framing the carved lettering
-      ctx.strokeStyle = 'rgba(176, 128, 48, 0.52)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(42, 48); ctx.lineTo(116, 48);
-      ctx.moveTo(396, 48); ctx.lineTo(470, 48);
-      ctx.stroke();
+      // Warm cream-gold carved stone plaque backing for instant readability against every wall
+      const bg = ctx.createLinearGradient(0, 0, 0, 192);
+      bg.addColorStop(0, '#fdf6e6');
+      bg.addColorStop(0.5, '#f4e4c2');
+      bg.addColorStop(1, '#e8cfa0');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1024, 192);
 
-      ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+      // Ornate double antique-gold & dark bronze border
+      ctx.strokeStyle = '#6f4714';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 1004, 172);
+      ctx.strokeStyle = '#c89638';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, 976, 144);
+
+      // Crisp bold uppercase lettering readable from every distance & orbit angle
+      ctx.font = '900 78px "Cinzel", Georgia, "Times New Roman", serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      // Delicate chiseled recess highlight & dark bronze-gold ink
-      ctx.fillStyle = 'rgba(255, 250, 232, 0.72)';
-      ctx.fillText("it's vani's day", 256, 50);
-      ctx.fillStyle = '#734a14';
-      ctx.fillText("it's vani's day", 256, 48);
+      // Subtle bevel highlight + dark espresso-bronze ink for maximum contrast
+      ctx.fillStyle = 'rgba(255, 250, 232, 0.9)';
+      ctx.fillText("IT'S VANI'S PLACE", 512, 101);
+      ctx.strokeStyle = '#2d1908';
+      ctx.lineWidth = 3;
+      ctx.strokeText("IT'S VANI'S PLACE", 512, 97);
+      ctx.fillStyle = '#381e08';
+      ctx.fillText("IT'S VANI'S PLACE", 512, 97);
 
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
+      tex.anisotropy = 8;
       return tex;
     };
 
@@ -748,27 +759,44 @@ export class RoyalCastle3D {
     addCrenellations(-8.6, 5.75, 4.05, 7.6, 7);
     addCrenellations(8.6, 5.75, 4.05, 7.6, 7);
 
-    // Small engraved wall inscriptions: "it's vani's day" on both front curtain walls
-    const plaqueMat = new THREE.MeshBasicMaterial({
+    // Bold, readable "IT'S VANI'S PLACE" plaques mounted on EVERY castle wall (360°!)
+    const plaqueMat = new THREE.MeshStandardMaterial({
       map: this.textures.inscription,
-      transparent: true,
-      depthWrite: false,
+      emissive: 0xfff0cc,
+      emissiveMap: this.textures.inscription,
+      emissiveIntensity: 0.28,
+      roughness: 0.42,
+      metalness: 0.08,
     });
-    for (const side of [-1, 1]) {
-      // Subtle recessed marble tablet frieze
-      const tablet = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.78, 0.12), trimStone);
-      tablet.position.set(side * 8.1, 4.72, 4.44);
-      castle.add(tablet);
+    const addWallSign = (x, y, z, rotY, w = 6.2, h = 1.18) => {
+      const sg = new THREE.Group();
+      sg.position.set(x, y, z);
+      sg.rotation.y = rotY;
+      // Thin dark-gold backing frame giving architectural depth
+      const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, h + 0.24, 0.14), goldMetal);
+      sg.add(back);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), plaqueMat);
+      face.position.z = 0.09;
+      sg.add(face);
+      castle.add(sg);
+    };
 
-      const inscription = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 0.75), plaqueMat);
-      inscription.position.set(side * 8.1, 4.72, 4.52);
-      castle.add(inscription);
-    }
-
-    // Small central frieze plaque right under the entrance clock as well
-    const centerInscription = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.6), plaqueMat);
-    centerInscription.position.set(0, 5.28, 6.42);
-    castle.add(centerInscription);
+    // 1. Front curtain walls (left & right wings)
+    addWallSign(-8.6, 4.45, 4.45, 0, 6.2, 1.18);
+    addWallSign(8.6, 4.45, 4.45, 0, 6.2, 1.18);
+    // 2. Front grand entrance frieze directly beneath the clock
+    addWallSign(0, 5.18, 6.42, 0, 4.9, 0.94);
+    // 3. Upper central keep front facade (high, unmistakable from afar)
+    addWallSign(0, 10.6, 2.75, 0, 7.6, 1.44);
+    // 4. Base keep side walls (left & right flanks)
+    addWallSign(-8.46, 4.65, -0.5, -Math.PI / 2, 7.4, 1.4);
+    addWallSign(8.46, 4.65, -0.5, Math.PI / 2, 7.4, 1.4);
+    // 5. Upper central keep side walls (left & right flanks)
+    addWallSign(-4.96, 10.6, -1.2, -Math.PI / 2, 6.0, 1.14);
+    addWallSign(4.96, 10.6, -1.2, Math.PI / 2, 6.0, 1.14);
+    // 6. Rear castle facade walls (base keep + upper keep facing back)
+    addWallSign(0, 4.8, -6.26, Math.PI, 9.2, 1.72);
+    addWallSign(0, 10.6, -5.16, Math.PI, 7.6, 1.44);
 
     // Recessed warm colonnade windows along front wings
     for (const side of [-1, 1]) {
